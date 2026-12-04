@@ -23,7 +23,34 @@ describe("Motor de Triagem Operacional: RadarSocial Prioriza", () => {
     const result = evaluateDemand(scenarioData.B.form);
     expect(result.route).toBe("return");
     expect(result.missingFields).toContain("Pessoas ou itens afetados");
+    expect(result.missingFields).toContain(
+      "3 cotações de fornecedores e notas fiscais (regras de compras)"
+    );
     expect(result.routeTitle).toContain("Retorno com Orientações");
+  });
+
+  it("deve reter solicitação financeira manual sem cotações/NFs mesmo com afetados preenchidos", () => {
+    const result = evaluateDemand({
+      ...scenarioData.B.form,
+      affected: "12",
+      description:
+        "Cooperativa solicita R$ 8.000 para reposição de mudas e insumos agrícolas.",
+    });
+    expect(result.route).toBe("return");
+    expect(result.missingFields).toContain(
+      "3 cotações de fornecedores e notas fiscais (regras de compras)"
+    );
+  });
+
+  it("deve encaminhar solicitação financeira com 3 cotações e NFs anexadas para a fila regular", () => {
+    const result = evaluateDemand({
+      ...scenarioData.B.form,
+      affected: "12",
+      description:
+        "Cooperativa solicita R$ 8.000 para reposição de mudas. Anexamos as 3 cotações de fornecedores e notas fiscais da remessa anterior.",
+    });
+    expect(result.route).toBe("queue");
+    expect(result.missingFields).toHaveLength(0);
   });
 
   it("Chamado #2043: deve encaminhar expansão noturna de ateliê para Backlog de Planejamento", () => {

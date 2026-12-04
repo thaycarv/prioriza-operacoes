@@ -65,7 +65,7 @@ O sistema gerencia chamados reais do portfólio de projetos do ecossistema Radar
 
 * **Frontend:** React 19, TypeScript, Vite
 * **Ícones & Design System:** Lucide React (sem emojis avulsos), padrão editorial Slate Mineral & Deep Forest integrado ao design do RadarSocial
-* **Testes & Qualidade:** Vitest com 6 testes automatizados cobrindo a matriz P1 a P4, as 4 rotas de triagem e os fatores de processo
+* **Testes & Qualidade:** Vitest com 8 testes automatizados cobrindo a matriz P1 a P4, as 4 rotas de triagem, validação documental de compras e os fatores de processo
 
 ```bash
 # Instalar dependências
