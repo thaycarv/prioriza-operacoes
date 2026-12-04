@@ -279,6 +279,21 @@ export function evaluateDemand(form: DemandForm): TriageResult {
   if (!form.affected || form.affected.trim() === "")
     missing.push("Pessoas ou itens afetados");
 
+  const isFinancialRequest =
+    form.kind === "Solicitação Financeira / Remanejamento";
+  const explicitlyMissingDocs =
+    /não anexou|sem cotaç|sem as 3 cotaç|sem nf|sem nota(?:s)? fisca(?:l|is)|faltam cotaç|falta nota/i.test(
+      desc
+    );
+  const confirmsDocsAttached =
+    /(?:3\s*cotaç|cotaç(?:ão|ões)|orçamento(?:s)?).*(?:anex|enviad|apresentad)|(?:anex|enviad|apresentad).*(?:3\s*cotaç|cotaç(?:ão|ões)|nota(?:s)? fisca(?:l|is)|nf\b)/i.test(
+      desc
+    );
+
+  if (isFinancialRequest && (explicitlyMissingDocs || !confirmsDocsAttached)) {
+    missing.push("3 cotações de fornecedores e notas fiscais (regras de compras)");
+  }
+
   // Rota 2 ou Rota 3 quando incompleto
   if (missing.length > 0) {
     if (criticalSignal) {
@@ -299,11 +314,15 @@ export function evaluateDemand(form: DemandForm): TriageResult {
         worseningAction: "Iniciar apuração imediata com a equipe de campo ou fiscalização.",
       };
     }
+    const hasMissingFinancialDocs = missing.some((item) =>
+      item.includes("cotações")
+    );
     return {
       route: "return",
       routeTitle: "Retorno com Orientações",
-      routeDescription:
-        "Faltam dados essenciais (ex: cotações ou notas fiscais). O pedido retorna ao solicitante para complementação.",
+      routeDescription: hasMissingFinancialDocs
+        ? "Faltam comprovações obrigatórias (3 cotações de fornecedores ou notas fiscais). O pedido retorna ao solicitante para complementação."
+        : "Faltam dados operacionais essenciais para triagem. O pedido retorna ao solicitante para complementação.",
       missingFields: missing,
       criticalSignal: false,
       priority: {
