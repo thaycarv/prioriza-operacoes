@@ -173,7 +173,7 @@ export const ScenarioSelector: React.FC<ScenarioSelectorProps> = ({
           <div className="sample-btn-header">
             <div className="ticket-id-tag">
               <PlusCircle className="scenario-icon text-emerald" aria-hidden="true" />
-              <b>+ Novo</b>
+              <b>Novo</b>
             </div>
             <span className="sample-badge badge-green">Entrada Manual</span>
           </div>
