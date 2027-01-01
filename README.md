@@ -55,8 +55,8 @@ O sistema gerencia chamados reais do portfólio de projetos do ecossistema Radar
 3. **Chamado #2043: Ateliê Comunitário (Empreendedorismo Feminino):**
    * Coletivo propõe turma noturna de costura para mães que trabalham de dia. Aulas diurnas normais.
    * *Enquadramento:* **Backlog de Planejamento (P4)** para o planejamento do próximo ciclo semestral.
-4. **Chamado #2044: Coletivo Gastronomia Solidária (Alimentação Saudável):**
-   * Fiscalização apontou ausência de rotulagem nutricional e alérgenos em 150 potes artesanais.
+4. **Chamado #2044: Gastronomia Solidária (Alimentação Saudável):**
+   * Fiscalização apontou ausência de rotulagem nutricional e alérgenos em 150 potes de geleia artesanal.
    * *Enquadramento:* **Atenção Imediata** com acionamento técnico da equipe de nutrição e operações.
 
 ---
